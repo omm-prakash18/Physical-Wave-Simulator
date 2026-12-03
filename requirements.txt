@@ -33,3 +33,4 @@ onnxruntime>=1.15.0
 # Utilities
 tqdm>=4.65.0
 
+onnxscript>=0.1

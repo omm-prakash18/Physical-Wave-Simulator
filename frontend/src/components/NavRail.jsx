@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
+
+const NARROW = '(max-width: 767px)';
 
 /**
  * Navigation Rail - Collapsible left sidebar layout with keyboard navigation support.
@@ -13,7 +15,15 @@ export default function NavRail({
   activeTab = 'Pages',
   setActiveTab,
 }) {
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  // Start as an icon rail on narrow screens and follow breakpoint changes.
+  const [isCollapsed, setIsCollapsed] = useState(() => window.matchMedia(NARROW).matches);
+
+  useEffect(() => {
+    const query = window.matchMedia(NARROW);
+    const onChange = (e) => setIsCollapsed(e.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
 
   const filteredNavItems = navItems.filter((item) =>
     item.label.toLowerCase().includes(filterText.toLowerCase())
@@ -39,12 +49,12 @@ export default function NavRail({
     <aside
       className={`
         border-r border-panel-border bg-panel-glass flex flex-col justify-between shrink-0 transition-all duration-300 z-20 backdrop-blur-2xl
-        ${isCollapsed ? 'w-20' : 'w-64'}
+        ${isCollapsed ? 'w-14 md:w-20' : 'w-64'}
       `}
       aria-label="Sidebar Navigation"
     >
       {/* Upper rail section */}
-      <div className="p-4 space-y-4">
+      <div className={`${isCollapsed ? 'p-2 md:p-4' : 'p-4'} space-y-4`}>
         {/* macOS Controls & Studio Brand */}
         <div className="flex items-center justify-between">
           {!isCollapsed && (
@@ -115,7 +125,7 @@ export default function NavRail({
               key={path}
               to={path}
               className={({ isActive }) => `
-                sidebar-link-btn flex items-center gap-3.5 py-3 px-4 rounded-lg text-xs font-semibold select-none transition-snappy
+                sidebar-link-btn flex items-center gap-3.5 py-3 ${isCollapsed ? 'justify-center px-0' : 'px-4'} rounded-lg text-xs font-semibold select-none transition-snappy
                 focus-visible:ring-2 focus-visible:ring-accent-gold/45 focus:outline-none
                 ${isActive
                   ? 'bg-accent-gold text-canvas-deep shadow-glow-gold'

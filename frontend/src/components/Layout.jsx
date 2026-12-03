@@ -51,33 +51,28 @@ export default function Layout({ children, isBackendOnline }) {
       <div className="flex-1 flex flex-col min-w-0 z-10">
         {/* Top Header */}
         <header
-          className="h-16 border-b border-panel-border bg-[#15141f]/75 px-8 flex items-center justify-between shrink-0 backdrop-blur-md"
+          className="h-16 border-b border-panel-border bg-[#15141f]/75 px-3 md:px-8 gap-3 flex items-center justify-between shrink-0 backdrop-blur-md"
           role="banner"
         >
           <div className="flex items-center gap-2.5">
-            <span className="eyebrow-label text-text-secondary/70">Workspace</span>
-            <span className="text-[11px] font-semibold text-accent-gold bg-accent-gold/10 px-3 py-1 rounded border border-accent-gold/20 font-mono">
+            <span className="hidden md:inline eyebrow-label text-text-secondary/70">Workspace</span>
+            <span className="text-[11px] font-semibold text-accent-gold bg-accent-gold/10 px-3 py-1 rounded border border-accent-gold/20 font-mono whitespace-nowrap">
               wave-predictor-v2
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
-            <a
-              href="http://localhost:8000/docs"
-              target="_blank"
-              rel="noreferrer"
-              className="text-xs font-mono text-text-secondary hover:text-accent-gold transition-colors focus-visible:ring-2 focus-visible:ring-accent-gold/45 focus:outline-none px-2.5 py-1 rounded hover:bg-white/5"
-            >
-              API Docs
-            </a>
-            <button className="bg-accent-gold hover:bg-accent-gold-hover text-canvas-deep text-xs font-semibold px-4 py-1.5 rounded-lg active:scale-95 transition-snappy shadow-md shadow-accent-gold/10 cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent-gold/40">
-              Launch API
-            </button>
-          </div>
+          <a
+            href="http://localhost:8000/docs"
+            target="_blank"
+            rel="noreferrer"
+            className="whitespace-nowrap bg-accent-gold hover:bg-accent-gold-hover text-canvas-deep text-xs font-semibold px-4 py-1.5 rounded-lg active:scale-95 transition-snappy shadow-md shadow-accent-gold/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold/40"
+          >
+            API Docs
+          </a>
         </header>
 
         {/* Scrollable Design Canvas Wrapper */}
-        <main className="flex-1 overflow-auto design-canvas p-6 md:p-10 flex flex-col items-center justify-start">
+        <main className="flex-1 overflow-auto design-canvas p-4 md:p-10 flex flex-col items-center justify-start">
           <div
             className="w-full max-w-6xl space-y-8 md:space-y-10 transition-smooth"
             style={zoomStyle}

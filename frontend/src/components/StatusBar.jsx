@@ -21,13 +21,13 @@ export default function StatusBar({
           {isBackendOnline ? '●' : '○'}
         </span>
         <span>
-          Model state: <strong className="text-text-primary">Ready</strong> • {paramCount} params
+          Model state: <strong className="text-text-primary">Ready</strong><span className="hidden sm:inline"> • {paramCount} params</span>
         </span>
       </div>
 
       {/* Right section: node specs & zoom settings */}
       <div className="flex items-center gap-4">
-        <span>FastAPI + PyTorch GPU</span>
+        <span className="hidden md:inline">FastAPI + PyTorch GPU</span>
         
         {/* Zoom controls */}
         <div className="flex items-center gap-2 border-l border-panel-border pl-4">
