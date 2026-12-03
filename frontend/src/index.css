@@ -37,10 +37,13 @@
 }
 
 /* ─── Base Styles ────────────────────────────────────── */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* Must stay in a layer: an unlayered reset beats every Tailwind spacing utility. */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 }
 
 body {
